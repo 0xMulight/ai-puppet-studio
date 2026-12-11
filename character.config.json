@@ -1,0 +1,29 @@
+{
+  "name": "CYBER PUPPET // IP STUDIO",
+  "rawDir": "raw-assets",
+  "files": {
+    "headBase": "layer_head_base",
+    "frontHair": "layer_front_hair",
+    "backHair": "layer_back_hair",
+    "visor": "layer_visor",
+    "torso": "layer_torso_only",
+    "arms": "layer_arms_only"
+  },
+  "features": {
+    "defringeDarkJacket": true,
+    "extractGoldEarring": true,
+    "crownDoodle": true
+  },
+  "colors": {
+    "pantsBase": [39, 36, 45],
+    "shoeUpper": [33, 31, 40],
+    "shoeTongue": [124, 74, 210],
+    "shoeSoleAccent": [72, 232, 255],
+    "crownStroke": [255, 118, 28]
+  },
+  "visorEyes": {
+    "rightX": 356.5,
+    "leftX": 506.5,
+    "y": 420.0
+  }
+}

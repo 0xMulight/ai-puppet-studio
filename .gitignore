@@ -1,0 +1,14 @@
+node_modules/
+dist/
+preview-out/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Keep folder structure while ignoring heavy user-supplied raw sheets
+input/*
+!input/.gitkeep
+raw-assets/*
+!raw-assets/.gitkeep

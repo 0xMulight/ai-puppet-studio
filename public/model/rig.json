@@ -1,0 +1,606 @@
+{
+  "name": "CYBER PUPPET // IP STUDIO",
+  "version": "2.1.0",
+  "canvas": {
+    "width": 864,
+    "height": 1460
+  },
+  "anchors": {
+    "headPivot": {
+      "x": 431.5,
+      "y": 548
+    },
+    "neckPivot": {
+      "x": 431.5,
+      "y": 598
+    },
+    "torsoPivot": {
+      "x": 431.5,
+      "y": 1035
+    },
+    "visorCenter": {
+      "x": 431.5,
+      "y": 419,
+      "w": 336,
+      "h": 91
+    },
+    "shoulderR": {
+      "x": 288,
+      "y": 652
+    },
+    "shoulderL": {
+      "x": 575,
+      "y": 652
+    },
+    "hipR": {
+      "x": 346,
+      "y": 1044
+    },
+    "hipL": {
+      "x": 517,
+      "y": 1044
+    }
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "label": "后发轮廓",
+      "group": "hair",
+      "src": "./model/parts/back_hair.png?v=1796955128789",
+      "zIndex": 0,
+      "bounds": {
+        "x": 140,
+        "y": 51,
+        "w": 577,
+        "h": 537
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "meshCols": 16,
+      "meshRows": 14,
+      "defaultVisible": true
+    },
+    {
+      "id": "arm_R",
+      "label": "独立右臂 (肩肘双关节)",
+      "group": "body",
+      "src": "./model/parts/arm_R.png?v=1796955128789",
+      "zIndex": 1,
+      "bounds": {
+        "x": 67,
+        "y": 597,
+        "w": 296,
+        "h": 459
+      },
+      "pivot": {
+        "x": 0.8,
+        "y": 0.13
+      },
+      "meshCols": 12,
+      "meshRows": 24,
+      "defaultVisible": true
+    },
+    {
+      "id": "arm_L",
+      "label": "独立左臂 (肩肘双关节)",
+      "group": "body",
+      "src": "./model/parts/arm_L.png?v=1796955128789",
+      "zIndex": 2,
+      "bounds": {
+        "x": 500,
+        "y": 597,
+        "w": 297,
+        "h": 459
+      },
+      "pivot": {
+        "x": 0.2,
+        "y": 0.13
+      },
+      "meshCols": 12,
+      "meshRows": 24,
+      "defaultVisible": true
+    },
+    {
+      "id": "leg_R",
+      "label": "右腿工装裤与潮鞋",
+      "group": "legs",
+      "src": "./model/parts/leg_R.png?v=1796955128789",
+      "zIndex": 3,
+      "bounds": {
+        "x": 255,
+        "y": 1016,
+        "w": 171,
+        "h": 390
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.08
+      },
+      "meshCols": 10,
+      "meshRows": 20,
+      "defaultVisible": true
+    },
+    {
+      "id": "leg_L",
+      "label": "左腿工装裤与潮鞋",
+      "group": "legs",
+      "src": "./model/parts/leg_L.png?v=1796955128789",
+      "zIndex": 4,
+      "bounds": {
+        "x": 438,
+        "y": 1016,
+        "w": 171,
+        "h": 390
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.08
+      },
+      "meshCols": 10,
+      "meshRows": 20,
+      "defaultVisible": true
+    },
+    {
+      "id": "jacket_collar_back",
+      "label": "外套后衣领",
+      "group": "body",
+      "src": "./model/parts/jacket_collar_back.png?v=1796955128789",
+      "zIndex": 7,
+      "bounds": {
+        "x": 328,
+        "y": 528,
+        "w": 208,
+        "h": 69
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "body_neck",
+      "label": "颈部与内搭",
+      "group": "body",
+      "src": "./model/parts/body_neck.png?v=1796955128789",
+      "zIndex": 8,
+      "bounds": {
+        "x": 343,
+        "y": 510,
+        "w": 177,
+        "h": 153
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "meshCols": 16,
+      "meshRows": 36,
+      "defaultVisible": true
+    },
+    {
+      "id": "neck_shadow",
+      "label": "下颌投影",
+      "group": "body",
+      "src": "./model/parts/neck_shadow.png?v=1796955128789",
+      "zIndex": 9,
+      "bounds": {
+        "x": 371,
+        "y": 536,
+        "w": 122,
+        "h": 53
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "jacket_torso",
+      "label": "外套躯干",
+      "group": "body",
+      "src": "./model/parts/jacket_torso.png?v=1796955128789",
+      "zIndex": 10,
+      "bounds": {
+        "x": 230,
+        "y": 535,
+        "w": 404,
+        "h": 545
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "defaultVisible": true
+    },
+    {
+      "id": "zipper_pull",
+      "label": "金属拉链头",
+      "group": "accessory",
+      "src": "./model/parts/zipper_pull.png?v=1796955128789",
+      "zIndex": 12,
+      "bounds": {
+        "x": 413,
+        "y": 637,
+        "w": 38,
+        "h": 62
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.15
+      },
+      "meshCols": 4,
+      "meshRows": 6,
+      "defaultVisible": true
+    },
+    {
+      "id": "ear_R",
+      "label": "右耳 (左视)",
+      "group": "head",
+      "src": "./model/parts/ear_R.png?v=1796955128789",
+      "zIndex": 13,
+      "bounds": {
+        "x": 218,
+        "y": 380,
+        "w": 83,
+        "h": 127
+      },
+      "pivot": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "earring_R",
+      "label": "金色方耳钉",
+      "group": "accessory",
+      "src": "./model/parts/earring_R.png?v=1796955128789",
+      "zIndex": 14,
+      "bounds": {
+        "x": 254,
+        "y": 463,
+        "w": 33,
+        "h": 35
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "ear_L",
+      "label": "左耳 (右视)",
+      "group": "head",
+      "src": "./model/parts/ear_L.png?v=1796955128789",
+      "zIndex": 15,
+      "bounds": {
+        "x": 563,
+        "y": 380,
+        "w": 83,
+        "h": 127
+      },
+      "pivot": {
+        "x": 0.2,
+        "y": 0.5
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "face_base",
+      "label": "无耳脸部基底",
+      "group": "head",
+      "src": "./model/parts/face_base.png?v=1796955128789",
+      "zIndex": 16,
+      "bounds": {
+        "x": 232,
+        "y": 135,
+        "w": 399,
+        "h": 433
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "defaultVisible": true
+    },
+    {
+      "id": "visor_body",
+      "label": "黑曜石护目镜",
+      "group": "visor",
+      "src": "./model/parts/visor_body.png?v=1796955128789",
+      "zIndex": 17,
+      "bounds": {
+        "x": 256,
+        "y": 366,
+        "w": 352,
+        "h": 106
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 16,
+      "meshRows": 8,
+      "defaultVisible": true
+    },
+    {
+      "id": "visor_glint",
+      "label": "镜面动态高光",
+      "group": "visor",
+      "src": "./model/parts/visor_glint.png?v=1796955128789",
+      "zIndex": 18,
+      "bounds": {
+        "x": 257,
+        "y": 366,
+        "w": 351,
+        "h": 106
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_eye_R",
+      "label": "LED 右眼 (左视)",
+      "group": "visor",
+      "src": "./model/parts/led_eye_R.png?v=1796955128789",
+      "zIndex": 19,
+      "bounds": {
+        "x": 328,
+        "y": 376,
+        "w": 58,
+        "h": 89
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_eye_L",
+      "label": "LED 左眼 (右视)",
+      "group": "visor",
+      "src": "./model/parts/led_eye_L.png?v=1796955128789",
+      "zIndex": 20,
+      "bounds": {
+        "x": 478,
+        "y": 376,
+        "w": 58,
+        "h": 89
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_expr_happy",
+      "label": "LED 开心弧眼",
+      "group": "visor",
+      "src": "./model/parts/led_expr_happy.png?v=1796955128789",
+      "zIndex": 21,
+      "bounds": {
+        "x": 317,
+        "y": 387,
+        "w": 230,
+        "h": 69
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 10,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_expr_wink_R",
+      "label": "LED 眨眼表情",
+      "group": "visor",
+      "src": "./model/parts/led_expr_wink_R.png?v=1796955128789",
+      "zIndex": 22,
+      "bounds": {
+        "x": 317,
+        "y": 382,
+        "w": 78,
+        "h": 77
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_expr_starry",
+      "label": "LED 星星眼",
+      "group": "visor",
+      "src": "./model/parts/led_expr_starry.png?v=1796955128789",
+      "zIndex": 23,
+      "bounds": {
+        "x": 288,
+        "y": 359,
+        "w": 288,
+        "h": 123
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 10,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_expr_tsun",
+      "label": "LED 酷炫斜眼",
+      "group": "visor",
+      "src": "./model/parts/led_expr_tsun.png?v=1796955128789",
+      "zIndex": 24,
+      "bounds": {
+        "x": 312,
+        "y": 387,
+        "w": 240,
+        "h": 65
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 10,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "led_voice_wave",
+      "label": "LED 语音声波",
+      "group": "visor",
+      "src": "./model/parts/led_voice_wave.png?v=1796955128789",
+      "zIndex": 25,
+      "bounds": {
+        "x": 356,
+        "y": 404,
+        "w": 152,
+        "h": 61
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 12,
+      "meshRows": 4,
+      "defaultVisible": true
+    },
+    {
+      "id": "hair_side_R",
+      "label": "右侧鬓角发",
+      "group": "hair",
+      "src": "./model/parts/hair_side_R.png?v=1796955128789",
+      "zIndex": 26,
+      "bounds": {
+        "x": 140,
+        "y": 207,
+        "w": 180,
+        "h": 296
+      },
+      "pivot": {
+        "x": 0.65,
+        "y": 0.12
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "defaultVisible": true
+    },
+    {
+      "id": "hair_side_L",
+      "label": "左侧鬓角发",
+      "group": "hair",
+      "src": "./model/parts/hair_side_L.png?v=1796955128789",
+      "zIndex": 27,
+      "bounds": {
+        "x": 543,
+        "y": 207,
+        "w": 173,
+        "h": 289
+      },
+      "pivot": {
+        "x": 0.35,
+        "y": 0.12
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "defaultVisible": true
+    },
+    {
+      "id": "hair_bangs",
+      "label": "前刘海与顶发",
+      "group": "hair",
+      "src": "./model/parts/hair_bangs.png?v=1796955128789",
+      "zIndex": 28,
+      "bounds": {
+        "x": 152,
+        "y": 67,
+        "w": 540,
+        "h": 436
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.16
+      },
+      "meshCols": 14,
+      "meshRows": 12,
+      "defaultVisible": true
+    },
+    {
+      "id": "ahoge",
+      "label": "头顶呆毛",
+      "group": "hair",
+      "src": "./model/parts/ahoge.png?v=1796955128789",
+      "zIndex": 30,
+      "bounds": {
+        "x": 299,
+        "y": 51,
+        "w": 236,
+        "h": 106
+      },
+      "pivot": {
+        "x": 0.48,
+        "y": 0.9
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "defaultVisible": true
+    },
+    {
+      "id": "crown_doodle",
+      "label": "悬浮涂鸦皇冠",
+      "group": "accessory",
+      "src": "./model/parts/crown_doodle.png?v=1796955128789",
+      "zIndex": 31,
+      "bounds": {
+        "x": 553,
+        "y": 41,
+        "w": 141,
+        "h": 113
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "defaultVisible": true
+    }
+  ]
+}
