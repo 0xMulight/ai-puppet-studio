@@ -1,5 +1,15 @@
 # AI Puppet Studio · 1 张图打造你的类 Live2D 风格 2D 可动 IP 工作台
 
+<p align="center">
+  <a href="https://0xmulight.github.io/ai-puppet-studio/"><strong>🚀 在线试玩 Demo（无需安装，浏览器直接打开玩）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="prompts/split-layers.md">🧩 拆件提示词</a>
+  &nbsp;·&nbsp;
+  <a href="AGENTS.md">🤖 AI Agent 一键复刻清单</a>
+</p>
+
+![AI Puppet Studio 6 套动态空间背景预览](docs/preview-scenes.png)
+
 > 上传 1 张 IP 形象参考图 → AI 像素锁定拆图层 → 纯 WebGL2 网格蒙皮 + Verlet 头发物理 + 6 套 60FPS 动态空间背景，零商业 SDK 授权费，直接在浏览器里驱动、录屏、导出贴纸与直播推流。
 
 *(注：本项目为纯自研 WebGL2 2D 骨骼/网格变形工作台，呈“类 Live2D 风格”，并非 Live2D Inc. 官方软件，也不依赖 Cubism SDK。)*
