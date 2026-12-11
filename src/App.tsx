@@ -677,17 +677,17 @@ export default function App() {
     const canvas = canvasRef.current;
     if (!canvas || recordingLeft > 0) return;
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-      showToast('当前浏览器不支持 WebM 画布录制');
+      showToast('当前浏览器不支持画布视频录制');
       return;
     }
 
-    const RECORD_DURATION_SEC = 30;
+    const RECORD_DURATION_SEC = 60;
     const startedAt = Date.now();
 
-    // Composite dynamic spatial backdrop + WebGL character onto an offscreen canvas during recording
+    // H.264 / MP4 encoders require even dimensions; composite dynamic spatial backdrop + WebGL character
     const comp = document.createElement('canvas');
-    comp.width = canvas.width;
-    comp.height = canvas.height;
+    comp.width = Math.max(2, canvas.width & ~1);
+    comp.height = Math.max(2, canvas.height & ~1);
     const compCtx = comp.getContext('2d');
     let recRaf = 0;
     const drawComposite = () => {
@@ -712,10 +712,34 @@ export default function App() {
     drawComposite();
 
     const stream = comp.captureStream(60);
-    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-      ? 'video/webm;codecs=vp9'
-      : 'video/webm';
-    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+    const mimeCandidates = [
+      'video/mp4;codecs=avc1.640028',
+      'video/mp4;codecs=avc1.4d002a',
+      'video/mp4;codecs=avc1.42E01E',
+      'video/mp4;codecs=avc1',
+      'video/mp4',
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm',
+    ];
+    const mime = mimeCandidates.find((t) => MediaRecorder.isTypeSupported(t)) ?? '';
+    const isMp4 = mime.startsWith('video/mp4');
+    const ext = isMp4 ? 'mp4' : 'webm';
+    const blobType = isMp4 ? 'video/mp4' : 'video/webm';
+
+    let recorder: MediaRecorder;
+    try {
+      recorder = new MediaRecorder(
+        stream,
+        mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000 } : { videoBitsPerSecond: 6_000_000 },
+      );
+    } catch {
+      cancelAnimationFrame(recRaf);
+      stream.getTracks().forEach((t) => t.stop());
+      showToast('初始化视频编码器失败，请尝试升级浏览器');
+      return;
+    }
+
     const chunks: BlobPart[] = [];
     let timer = 0;
     let aborted = false;
@@ -730,26 +754,39 @@ export default function App() {
     recorder.ondataavailable = (e) => {
       if (e.data.size > 0) chunks.push(e.data);
     };
+    recorder.onerror = () => {
+      aborted = true;
+      window.clearInterval(timer);
+      cancelAnimationFrame(recRaf);
+      recorderSessionRef.current = null;
+      stream.getTracks().forEach((t) => t.stop());
+      setRecordingLeft(0);
+      showToast('录制过程中发生编码错误');
+    };
     recorder.onstop = () => {
       window.clearInterval(timer);
       cancelAnimationFrame(recRaf);
       recorderSessionRef.current = null;
       stream.getTracks().forEach((t) => t.stop());
       if (aborted) return;
-      const blob = new Blob(chunks, { type: 'video/webm' });
+      const blob = new Blob(chunks, { type: blobType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ai-puppet-clip-${Date.now()}.webm`;
+      a.download = `ai-puppet-clip-${Date.now()}.${ext}`;
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 5000);
       setRecordingLeft(0);
       const elapsed = Math.max(1, Math.min(RECORD_DURATION_SEC, Math.round((Date.now() - startedAt) / 1000)));
-      showToast(`${elapsed} 秒高帧率 WebM 动态视频已导出`);
+      showToast(
+        isMp4
+          ? `${elapsed} 秒 60FPS MP4 视频已导出`
+          : `${elapsed} 秒 60FPS WebM 视频已导出（当前浏览器不支持原生 MP4）`,
+      );
     };
 
     recorderSessionRef.current = { stop: stopRecording };
-    recorder.start();
+    recorder.start(1000);
     setRecordingLeft(RECORD_DURATION_SEC);
     let sec = RECORD_DURATION_SEC;
     timer = window.setInterval(() => {
@@ -1210,7 +1247,7 @@ export default function App() {
                 className={`flex items-center gap-1 px-1.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
                   recordingLeft > 0 ? 'bg-rose-500 text-white animate-pulse' : 'text-[var(--text-secondary)] hover:text-rose-300 hover:bg-white/5'
                 }`}
-                title={recordingLeft > 0 ? '点击提前结束并导出视频' : '录制 30 秒 WebM 短视频'}
+                title={recordingLeft > 0 ? '点击提前结束并导出视频' : '录制 60 秒 MP4 视频'}
               >
                 <Film className="w-3.5 h-3.5" />
                 {recordingLeft > 0 && <span className="font-mono">{recordingLeft}s</span>}
